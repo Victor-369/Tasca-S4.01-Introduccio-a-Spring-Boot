@@ -1,36 +1,21 @@
 package cat.itacademy.s04.t01.userapi.models;
 
+import java.util.Locale;
+import java.util.Objects;
 import java.util.UUID;
 
-public class User {
-    private final UUID id;
-    private String name;
-    private String email;
+public record User(UUID id, String name, String email) {
+    public User {
+        Objects.requireNonNull(id, "id must not be null");
 
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("name must not be blank");
+        }
 
-    public User(String name, String email) {
-        this.id = UUID.randomUUID();
-        this.name = name;
-        this.email = email;
-    }
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("email must not be blank");
+        }
 
-    public UUID getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
+        email = email.strip().toLowerCase(Locale.ROOT);
     }
 }
